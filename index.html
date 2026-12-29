@@ -1,0 +1,380 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaurav Singh | Personal Portfolio</title>
+<style>
+:root{--bg:#080b12;--panel:#111722;--gold:#d8ad62;--white:#f5f5f5;--muted:#a4adba}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit}
+header{position:sticky;top:0;z-index:10;background:#080b12ed;border-bottom:1px solid #252b36}
+nav{max-width:1100px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:21px;font-weight:bold;color:var(--gold)}
+.navlinks{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.navlinks a{font-size:14px;color:#ddd}
+.navlinks a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:11px 20px;border:1px solid var(--gold);border-radius:7px;background:var(--gold);color:#111;font-weight:bold}
+.btn-outline{background:transparent;color:var(--gold)}
+section{max-width:1100px;margin:auto;padding:75px 22px}
+.hero{min-height:570px;display:flex;align-items:center;gap:55px}
+.hero-text{flex:1}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:13px;text-transform:uppercase}
+h1{font-size:clamp(40px,7vw,70px);line-height:1.12;margin:18px 0}
+h1 span,.gold{color:var(--gold)}
+.hero p,.about p{color:var(--muted);font-size:17px;max-width:650px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.profile-pic{width:270px;height:320px;border:2px solid var(--gold);border-radius:18px;object-fit:cover;background:#151c28}
+.avatar{width:270px;height:320px;border:2px solid var(--gold);border-radius:18px;background:#151c28;display:grid;place-items:center;color:var(--gold);font-size:90px}
+.section-title{font-size:34px;margin-bottom:12px}
+.section-sub{color:var(--muted);margin-bottom:30px}
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:35px}
+.info-card,.card{background:var(--panel);border:1px solid #252e3c;border-radius:13px;padding:23px}
+.info-card p{margin:9px 0;color:var(--muted)}
+.skills{display:flex;flex-wrap:wrap;gap:12px}
+.skill{border:1px solid #4b402d;color:#e8c98e;padding:10px 16px;border-radius:30px;background:#171711}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card h3{color:var(--gold);font-size:22px;margin-bottom:10px}
+.card p{color:var(--muted);margin-bottom:18px}
+.card .btn{margin-top:5px}
+.project-label{font-size:12px;color:var(--gold);letter-spacing:2px;margin-bottom:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.contact-box{background:var(--panel);border:1px solid #252e3c;padding:20px;border-radius:12px}
+.contact-box small{color:var(--gold)}
+.contact-box p{overflow-wrap:anywhere}
+footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid #252b36}
+.admin-fab{position:fixed;bottom:20px;right:20px;z-index:20;border-radius:30px;padding:12px 18px;background:var(--gold);color:#111;border:0;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;overflow:auto;padding:25px}
+.modal.show{display:block}
+.modal-box{max-width:760px;margin:35px auto;background:#111722;border:1px solid var(--gold);border-radius:15px;padding:25px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{background:none;color:white;border:0;font-size:27px}
+.field{margin:14px 0}
+.field label{display:block;color:var(--gold);font-size:13px;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:12px;border-radius:7px;border:1px solid #394352;background:#080b12;color:white}
+.field textarea{min-height:85px;resize:vertical}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.notice{color:var(--muted);font-size:12px;margin-top:12px}
+hr{border:0;border-top:1px solid #303947;margin:22px 0}
+@media(max-width:700px){
+ nav{align-items:flex-start;flex-direction:column}
+ .navlinks{gap:13px}
+ .hero{flex-direction:column-reverse;align-items:flex-start;padding-top:45px}
+ .profile-pic,.avatar{width:210px;height:240px}
+ .about-grid,.cards,.contact-grid{grid-template-columns:1fr}
+ section{padding:55px 20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">GAURAV SINGH</div>
+<div class="navlinks">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-text">
+<div class="eyebrow">Welcome to my portfolio</div>
+<h1>I'm <span id="heroName">Gaurav Singh</span></h1>
+<h2 id="heroTitle" class="gold">Legal Executive | Web Designer | Graphic Designer</h2>
+<p id="heroIntro">Professional with experience in legal department operations, documentation, billing, graphic designing and web designing.</p>
+<div class="hero-actions">
+<a class="btn" href="#projects">View My Projects</a>
+<a class="btn btn-outline" href="#contact">Contact Me</a>
+</div>
+</div>
+<div id="photoArea">
+<div class="avatar">GS</div>
+</div>
+</section>
+
+<section id="about">
+<div class="eyebrow">Get to know me</div>
+<h2 class="section-title">About <span class="gold">Me</span></h2>
+<div class="about-grid">
+<div class="about">
+<p id="aboutText">My name is Gaurav Singh. I have professional experience in the Legal Department, including legal data entry, documentation, bill preparation, court-related work and record management. I also have experience in graphic designing and web designing.</p>
+</div>
+<div class="info-card">
+<p><strong class="gold">Name:</strong> <span id="infoName">Gaurav Singh</span></p>
+<p><strong class="gold">Profession:</strong> <span id="infoProfession">Legal Executive</span></p>
+<p><strong class="gold">Email:</strong> <span id="infoEmail">gsingh14759@gmail.com</span></p>
+<p><strong class="gold">Phone:</strong> <span id="infoPhone">8840860998</span></p>
+<p><strong class="gold">Languages:</strong> Hindi, English</p>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="eyebrow">What I can do</div>
+<h2 class="section-title">My <span class="gold">Skills</span></h2>
+<div class="skills" id="skillsArea">
+<span class="skill">Legal Documentation</span>
+<span class="skill">Legal Data Entry</span>
+<span class="skill">Bill Preparation</span>
+<span class="skill">Court Related Work</span>
+<span class="skill">MS Office</span>
+<span class="skill">Computer Operations</span>
+<span class="skill">Graphic Designing</span>
+<span class="skill">Web Designing</span>
+</div>
+</section>
+
+<section id="experience">
+<div class="eyebrow">My professional journey</div>
+<h2 class="section-title">Work <span class="gold">Experience</span></h2>
+<div class="cards">
+<div class="card">
+<h3>Legal Executive</h3>
+<p><strong>Public Square Law LLP</strong></p>
+<p>Legal Department work, legal data entry, documentation, bill preparation, court-related work and file/record handling.</p>
+<p class="gold">1 Year Experience</p>
+</div>
+<div class="card">
+<h3>Graphic Designer</h3>
+<p>Graphic designing and creative design work.</p>
+<p class="gold">6 Months Experience</p>
+</div>
+<div class="card">
+<h3>Web Designer</h3>
+<p>Website layout and basic web design work.</p>
+<p class="gold">3 Months Experience</p>
+</div>
+</div>
+</section>
+
+<section id="education">
+<div class="eyebrow">Academic background</div>
+<h2 class="section-title">Education & <span class="gold">Certificates</span></h2>
+<div class="cards">
+<div class="card">
+<h3>Education</h3>
+<p><strong>M.Sc.</strong> – Final Year / Appearing</p>
+<p><strong>B.Sc.</strong> – Completed, 2025</p>
+<p><strong>Intermediate</strong> – 2022</p>
+<p><strong>High School</strong> – 2020</p>
+</div>
+<div class="card">
+<h3>Certificates</h3>
+<p>CCC Certificate – NIELIT</p>
+<p>Graphic Designing Certificate</p>
+<p>O Level – Appearing</p>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<div class="eyebrow">What I have created</div>
+<h2 class="section-title">My <span class="gold">Projects</span></h2>
+<p class="section-sub">Explore my selected projects.</p>
+<div class="cards" id="projectsArea">
+<div class="card">
+<div class="project-label">PROJECT 01</div>
+<h3>Glam Makeover</h3>
+<p>Beauty, makeup and makeover website.</p>
+<a class="btn" href="#" target="_blank" rel="noopener">Open Project</a>
+</div>
+<div class="card">
+<div class="project-label">PROJECT 02</div>
+<h3>My Digital Village</h3>
+<p>Village information and digital community website.</p>
+<a class="btn" href="#" target="_blank" rel="noopener">Open Project</a>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="eyebrow">Let's connect</div>
+<h2 class="section-title">Contact <span class="gold">Me</span></h2>
+<div class="contact-grid">
+<div class="contact-box"><small>EMAIL</small><p id="contactEmail">gsingh14759@gmail.com</p></div>
+<div class="contact-box"><small>PHONE</small><p id="contactPhone">8840860998</p></div>
+<div class="contact-box"><small>LOCATION</small><p>India</p></div>
+</div>
+<div class="hero-actions">
+<a class="btn" id="emailButton" href="mailto:gsingh14759@gmail.com">Email Me</a>
+<a class="btn btn-outline" id="callButton" href="tel:8840860998">Call Me</a>
+</div>
+</section>
+
+<footer>© <span id="year"></span> Gaurav Singh. All Rights Reserved.</footer>
+
+<button class="admin-fab" onclick="openLogin()">Admin Login ⚙</button>
+
+<div class="modal" id="loginModal">
+<div class="modal-box" style="max-width:420px">
+<div class="modal-head"><h2>Admin Login</h2><button class="close" onclick="closeModal('loginModal')">×</button></div>
+<div class="field">
+<label>Admin Password</label>
+<input type="password" id="adminPassword" placeholder="Enter password">
+</div>
+<button class="btn" onclick="login()">Login</button>
+<p class="notice">Demo password: 123456</p>
+<p id="loginError" style="color:#ff7777;margin-top:10px"></p>
+</div>
+</div>
+
+<div class="modal" id="adminModal">
+<div class="modal-box">
+<div class="modal-head"><h2>Admin Dashboard</h2><button class="close" onclick="closeModal('adminModal')">×</button></div>
+
+<h3 class="gold">Personal Details</h3>
+<div class="field"><label>Your Name</label><input id="editName"></div>
+<div class="field"><label>Professional Title</label><input id="editTitle"></div>
+<div class="field"><label>Short Introduction</label><textarea id="editIntro"></textarea></div>
+<div class="field"><label>About Me</label><textarea id="editAbout"></textarea></div>
+<div class="field"><label>Email</label><input id="editEmail"></div>
+<div class="field"><label>Phone</label><input id="editPhone"></div>
+<div class="field"><label>Profession</label><input id="editProfession"></div>
+<div class="field"><label>Upload Your Photo</label><input type="file" id="editPhoto" accept="image/*"></div>
+
+<hr>
+<h3 class="gold">Skills</h3>
+<div class="field"><label>Skills (one per line)</label><textarea id="editSkills"></textarea></div>
+
+<hr>
+<h3 class="gold">Projects</h3>
+<div class="field"><label>Glam Makeover – Website Link</label><input id="editProject1" placeholder="https://..."></div>
+<div class="field"><label>Glam Makeover – Description</label><textarea id="editProject1Desc"></textarea></div>
+<div class="field"><label>My Digital Village – Website Link</label><input id="editProject2" placeholder="https://..."></div>
+<div class="field"><label>My Digital Village – Description</label><textarea id="editProject2Desc"></textarea></div>
+
+<div class="admin-actions">
+<button class="btn" onclick="saveAll()">Save Changes</button>
+<button class="btn btn-outline" onclick="logout()">Logout</button>
+</div>
+<p class="notice">Changes are saved in this browser. For public visitors to see updates across devices, a shared database and secure server login are required.</p>
+</div>
+</div>
+
+<script>
+const DEFAULTS={
+name:"Gaurav Singh",
+title:"Legal Executive | Web Designer | Graphic Designer",
+intro:"Professional with experience in legal department operations, documentation, billing, graphic designing and web designing.",
+about:"My name is Gaurav Singh. I have professional experience in the Legal Department, including legal data entry, documentation, bill preparation, court-related work and record management. I also have experience in graphic designing and web designing.",
+email:"gsingh14759@gmail.com",
+phone:"8840860998",
+profession:"Legal Executive",
+photo:"",
+skills:["Legal Documentation","Legal Data Entry","Bill Preparation","Court Related Work","MS Office","Computer Operations","Graphic Designing","Web Designing"],
+projects:[
+{name:"Glam Makeover",description:"Beauty, makeup and makeover website.",url:""},
+{name:"My Digital Village",description:"Village information and digital community website.",url:""}
+]
+};
+
+let data;
+try{
+data=JSON.parse(localStorage.getItem("gauravPortfolioData"))||structuredClone(DEFAULTS);
+}catch(e){data=structuredClone(DEFAULTS)}
+
+function render(){
+document.getElementById("heroName").textContent=data.name;
+document.getElementById("heroTitle").textContent=data.title;
+document.getElementById("heroIntro").textContent=data.intro;
+document.getElementById("aboutText").textContent=data.about;
+document.getElementById("infoName").textContent=data.name;
+document.getElementById("infoProfession").textContent=data.profession;
+document.getElementById("infoEmail").textContent=data.email;
+document.getElementById("infoPhone").textContent=data.phone;
+document.getElementById("contactEmail").textContent=data.email;
+document.getElementById("contactPhone").textContent=data.phone;
+document.getElementById("emailButton").href="mailto:"+data.email;
+document.getElementById("callButton").href="tel:"+data.phone;
+document.getElementById("skillsArea").innerHTML=data.skills.map(s=>'<span class="skill">'+escapeHTML(s)+'</span>').join("");
+document.getElementById("projectsArea").innerHTML=data.projects.map((p,i)=>`
+<div class="card">
+<div class="project-label">PROJECT 0${i+1}</div>
+<h3>${escapeHTML(p.name)}</h3>
+<p>${escapeHTML(p.description)}</p>
+<a class="btn" href="${safeURL(p.url)}" target="_blank" rel="noopener" ${p.url?'':'onclick="return false"'}>Open Project</a>
+</div>`).join("");
+document.getElementById("photoArea").innerHTML=data.photo?
+`<img class="profile-pic" src="${data.photo}" alt="Gaurav Singh">`:
+`<div class="avatar">GS</div>`;
+localStorage.setItem("gauravPortfolioData",JSON.stringify(data));
+}
+function escapeHTML(s){
+return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function safeURL(url){
+if(!url)return "#";
+try{let u=new URL(url);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch(e){return "#"}
+}
+function openLogin(){document.getElementById("loginModal").classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function login(){
+if(document.getElementById("adminPassword").value==="123456"){
+closeModal("loginModal");
+document.getElementById("loginError").textContent="";
+loadAdmin();
+document.getElementById("adminModal").classList.add("show");
+}else{
+document.getElementById("loginError").textContent="Incorrect password. Please try again.";
+}
+}
+function loadAdmin(){
+document.getElementById("editName").value=data.name;
+document.getElementById("editTitle").value=data.title;
+document.getElementById("editIntro").value=data.intro;
+document.getElementById("editAbout").value=data.about;
+document.getElementById("editEmail").value=data.email;
+document.getElementById("editPhone").value=data.phone;
+document.getElementById("editProfession").value=data.profession;
+document.getElementById("editSkills").value=data.skills.join("\n");
+document.getElementById("editProject1").value=data.projects[0].url;
+document.getElementById("editProject1Desc").value=data.projects[0].description;
+document.getElementById("editProject2").value=data.projects[1].url;
+document.getElementById("editProject2Desc").value=data.projects[1].description;
+}
+function saveAll(){
+data.name=document.getElementById("editName").value.trim();
+data.title=document.getElementById("editTitle").value.trim();
+data.intro=document.getElementById("editIntro").value.trim();
+data.about=document.getElementById("editAbout").value.trim();
+data.email=document.getElementById("editEmail").value.trim();
+data.phone=document.getElementById("editPhone").value.trim();
+data.profession=document.getElementById("editProfession").value.trim();
+data.skills=document.getElementById("editSkills").value.split("\n").map(x=>x.trim()).filter(Boolean);
+data.projects[0].url=document.getElementById("editProject1").value.trim();
+data.projects[0].description=document.getElementById("editProject1Desc").value.trim();
+data.projects[1].url=document.getElementById("editProject2").value.trim();
+data.projects[1].description=document.getElementById("editProject2Desc").value.trim();
+const file=document.getElementById("editPhoto").files[0];
+if(file){
+if(file.size>1200000){alert("Please choose a photo smaller than 1.2 MB.");return;}
+const reader=new FileReader();
+reader.onload=()=>{
+data.photo=reader.result;
+finishSave();
+};
+reader.readAsDataURL(file);
+}else{finishSave();}
+}
+function finishSave(){
+localStorage.setItem("gauravPortfolioData",JSON.stringify(data));
+render();
+alert("Changes saved successfully!");
+closeModal("adminModal");
+}
+function logout(){closeModal("adminModal");document.getElementById("adminPassword").value="";}
+document.getElementById("year").textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
